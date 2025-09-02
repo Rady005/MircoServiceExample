@@ -14,7 +14,10 @@ public class Account {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long accountNumber;
-    private String customerId;
+
+    @ManyToOne
+    @JoinColumn(name = "customers_id", nullable = false)
+    private Customer customerId;
     private String accountType;
     private String branchAddress;
     private LocalDate createDate;
